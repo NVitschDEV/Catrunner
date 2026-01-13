@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://drl6csm6cn17s"]
+
+[ext_resource type="AudioStream" uid="uid://dymjidkedqgul" path="res://assets/Wilderness.mp3" id="1_6n3bj"]
+
+[node name="Audio" type="Node2D"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("1_6n3bj")
+autoplay = true
+parameters/looping = true

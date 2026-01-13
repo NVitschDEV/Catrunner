@@ -1,0 +1,86 @@
+[gd_scene load_steps=6 format=3 uid="uid://5jpuaxlmaxsm"]
+
+[ext_resource type="Script" uid="uid://b2p3vmxl1j5vi" path="res://scripts/levels.gd" id="1_jj4e6"]
+[ext_resource type="FontFile" uid="uid://r7nxroybifu1" path="res://assets/Game Paused DEMO.otf" id="1_ly2og"]
+[ext_resource type="Texture2D" uid="uid://b1rcuf10qdpne" path="res://assets/oak_woods_v1.0/background/background_layer_1.png" id="2_jj4e6"]
+[ext_resource type="Texture2D" uid="uid://bj4m356fxwu1c" path="res://assets/oak_woods_v1.0/background/background_layer_2.png" id="3_byla0"]
+[ext_resource type="Texture2D" uid="uid://cghxmbtv7m6sf" path="res://assets/oak_woods_v1.0/background/background_layer_3.png" id="4_r44b6"]
+
+[node name="levels" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jj4e6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -110
+position = Vector2(576.00006, 324)
+scale = Vector2(3.6000001, 3.6000004)
+texture = ExtResource("2_jj4e6")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+z_index = -110
+position = Vector2(576.00006, 324)
+scale = Vector2(3.6000001, 3.6000004)
+texture = ExtResource("3_byla0")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+z_index = -110
+position = Vector2(576.00006, 324)
+scale = Vector2(3.6000001, 3.6000004)
+texture = ExtResource("4_r44b6")
+
+[node name="LEVEL1" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -75.0
+offset_right = 150.0
+offset_bottom = 75.0
+grow_vertical = 2
+size_flags_vertical = 3
+focus_neighbor_left = NodePath("../LEVEL3")
+theme_override_fonts/font = ExtResource("1_ly2og")
+text = "LEVEL 1"
+
+[node name="LEVEL2" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -75.0
+offset_right = 75.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_ly2og")
+text = "LEVEL 2"
+
+[node name="LEVEL3" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -75.0
+offset_bottom = 75.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_vertical = 3
+focus_neighbor_right = NodePath("../LEVEL1")
+theme_override_fonts/font = ExtResource("1_ly2og")
+text = "LEVEL 3"
+
+[connection signal="pressed" from="LEVEL1" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="LEVEL2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="LEVEL3" to="." method="_on_level_3_pressed"]
